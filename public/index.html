@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DejaGift: Never give the same gift twice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>DejaGift</h1>
+    <p class="tagline">Never give the same gift twice.</p>
+    <p class="sub">A shared family gift ledger. Anyone with the link can log a gift and check before buying, so no one unwraps the same present twice.</p>
+  </header>
+
+  <main>
+    <section class="card" id="check-section">
+      <h2>Check before you buy</h2>
+      <p>See if someone already gave this gift to the same person.</p>
+      <form id="check-form">
+        <label>
+          Recipient
+          <input type="text" id="check-recipient" required minlength="2" maxlength="40" placeholder="e.g. Maya">
+        </label>
+        <label>
+          Gift idea
+          <input type="text" id="check-gift" required minlength="2" maxlength="80" placeholder="e.g. Blue cashmere scarf">
+        </label>
+        <button type="submit">Check this gift</button>
+      </form>
+      <div id="check-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="log-section">
+      <h2>Log a gift</h2>
+      <p>Record a gift you gave, so the family knows.</p>
+      <form id="log-form">
+        <label>
+          Your name (giver)
+          <input type="text" id="log-giver" required minlength="2" maxlength="40" placeholder="e.g. Alex">
+        </label>
+        <label>
+          Recipient
+          <input type="text" id="log-recipient" required minlength="2" maxlength="40" placeholder="e.g. Maya">
+        </label>
+        <label>
+          Gift
+          <input type="text" id="log-gift" required minlength="2" maxlength="80" placeholder="e.g. Blue cashmere scarf">
+        </label>
+        <label>
+          Year
+          <input type="number" id="log-year" required min="2020" max="2027" value="2026">
+        </label>
+        <label>
+          Occasion
+          <select id="log-occasion">
+            <option>Birthday</option>
+            <option>Christmas</option>
+            <option>Anniversary</option>
+            <option>Graduation</option>
+            <option>Wedding</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <button type="submit">Log this gift</button>
+      </form>
+      <div id="log-result" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="history-section">
+      <h2>Gift history</h2>
+      <label>
+        Show gifts for
+        <select id="history-filter">
+          <option value="">Everyone</option>
+        </select>
+      </label>
+      <ul id="history-list" class="history"></ul>
+      <p id="history-empty" class="muted">No gifts logged yet. Be the first to log one.</p>
+    </section>
+
+    <section class="card" id="stats-section">
+      <h2>This year</h2>
+      <div class="stats-grid">
+        <div class="stat"><span id="stat-total">0</span><small>Total gifts</small></div>
+        <div class="stat"><span id="stat-this-year">0</span><small>Gifts this year</small></div>
+      </div>
+      <h3>Top recipients</h3>
+      <ol id="top-recipients"></ol>
+      <h3>Top givers</h3>
+      <ol id="top-givers"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Entries are shared with anyone who has the link. No login, no accounts, just the family ledger.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
